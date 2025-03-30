@@ -1,11 +1,13 @@
 package main
 
 import (
+	"fmt"
 	"lem-in/colony"
 	"lem-in/moves"
 	"lem-in/paths"
 	"log"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -34,5 +36,18 @@ func main() {
 
 	movesPerAnt := moves.GenerateAntMoves(fileData.Ants, bestGroup)
 	sortedAntMoves := moves.SortAntMoves(movesPerAnt)
-	
+
+	PrintAntMovesResult(fileData.InputStr, sortedAntMoves)
+}
+
+// PrintAntMovesResult prints the formatted result of ant moves along with the total number of turns.
+func PrintAntMovesResult(header string, antMoves [][]string) {
+	fmt.Println(header + "\n")
+
+	for moveIndex, moves := range antMoves {
+		fmt.Println(strings.Join(moves, " "))
+		if moveIndex == len(antMoves)-1 {
+			fmt.Printf("\nTotal turns: %d\n", len(antMoves))
+		}
+	}
 }
