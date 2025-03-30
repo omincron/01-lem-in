@@ -28,5 +28,6 @@ func main() {
 		log.Fatal(err)
 	}
 
+	allPathGroups := paths.GroupPaths(colonyPaths)
 	
 }
