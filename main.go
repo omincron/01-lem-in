@@ -39,6 +39,7 @@ func main() {
 	sortedAntMoves := moves.SortAntMoves(movesPerAnt)
 
 	PrintAntMovesResult(fileData.InputStr, sortedAntMoves)
+	CreateOutput(fileData.FileName, sortedAntMoves)
 }
 
 // PrintAntMovesResult prints the formatted result of ant moves along with the total number of turns.
