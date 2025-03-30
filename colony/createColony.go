@@ -40,14 +40,14 @@ func (fd *FileData) CreateColony(c *Colony) error {
 		case lines[i] == "##end" && i < len(lines)-1:
 			fd.End = strings.Split(lines[i+1], " ")[0]
 
-		case containsNumber(lines[i]) && !strings.Contains(lines[i], "-"):
-			roomErr := c.CreateRoom(lines[i])
+		case containsDigit(lines[i]) && !strings.Contains(lines[i], "-"):
+			roomErr := c.addRoom(lines[i])
 			if roomErr != nil {
 				return roomErr
 			}
 		case strings.Contains(lines[i], "-"):
 			parts := strings.Split(lines[i], "-")
-			tunnelErr := c.CreateTunnel(parts[0], parts[1])
+			tunnelErr := c.addTunnel(parts[0], parts[1])
 			if tunnelErr != nil {
 				return tunnelErr
 			}
@@ -56,7 +56,7 @@ func (fd *FileData) CreateColony(c *Colony) error {
 		}
 	}
 
-	err := setStartEnd(fd, c)
+	err := initializeStartEndRooms(fd, c)
 	if err != nil {
 		return err
 	}
