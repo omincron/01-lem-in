@@ -29,5 +29,6 @@ func main() {
 	}
 
 	allPathGroups := paths.GroupPaths(colonyPaths)
+	bestGroup := paths.FindOptimalGroup(allPathGroups)
 	
 }
