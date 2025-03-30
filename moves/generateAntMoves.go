@@ -2,11 +2,6 @@ package moves
 
 import "fmt"
 
-type pathData struct {
-	rating int
-	path   []string
-}
-
 // GenerateAntMoves assigns paths to ants based on the best-rated paths and returns a slice of moves for each ant.
 func GenerateAntMoves(numAnts int, paths [][]string) [][]string {
 	pathInfo := createPD(paths)
