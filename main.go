@@ -33,5 +33,6 @@ func main() {
 	bestGroup := paths.FindOptimalGroup(allPathGroups)
 
 	movesPerAnt := moves.GenerateAntMoves(fileData.Ants, bestGroup)
+	sortedAntMoves := moves.SortAntMoves(movesPerAnt)
 	
 }
