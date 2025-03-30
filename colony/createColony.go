@@ -50,7 +50,7 @@ func (fd *FileData) CreateColony(c *Colony) error {
 				return tunnelErr
 			}
 		default:
-			return fmt.Errorf("Unvalid input line: %s", lines[i])
+			return fmt.Errorf("invalid input line: %s", lines[i])
 		}
 	}
 
