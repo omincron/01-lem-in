@@ -10,6 +10,7 @@ import (
 	"strings"
 )
 
+// main orchestrates the colony simulation by reading input, finding paths, grouping them, generating ant moves, sorting, and printing the result.
 func main() {
 	args := os.Args
 	if len(args) != 2 {
