@@ -1,0 +1,47 @@
+package colony
+
+import (
+	"fmt"
+	"log"
+	"strconv"
+	"strings"
+)
+
+func containsNumber(str string) bool {
+	return strings.ContainsAny(str, "0123456789")
+}
+
+func (c *Colony) CreateRoom(input string) error {
+	parts := strings.Fields(input)
+
+	if len(parts) < 3 {
+		log.Fatal("invalid room input")
+	}
+
+	name := parts[0]
+	if Contains(c.Rooms, name) {
+		return fmt.Errorf("room already exists: %v", name)
+	}
+
+	x, err := strconv.Atoi(parts[1])
+	if err != nil {
+		return fmt.Errorf("coordinates error X: %v", err)
+	}
+
+	y, err := strconv.Atoi(parts[2])
+	if err != nil {
+		return fmt.Errorf("coordinates error Y: %v", err)
+	}
+
+	c.Rooms = append(c.Rooms, &Room{Name: name, X: x, Y: y})
+	return nil
+}
+
+func Contains(rooms []*Room, name string) bool {
+	for _, r := range rooms {
+		if name == r.Name {
+			return true
+		}
+	}
+	return false
+}
