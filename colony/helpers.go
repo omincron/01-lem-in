@@ -71,3 +71,24 @@ func (c *Colony) GetRoom(name string) *Room {
 	}
 	return nil
 }
+
+func setStartEnd(fd *FileData, c *Colony) error {
+	c.Start = c.GetRoom(fd.Start)
+	if c.Start == nil {
+		log.Fatal("missing start room")
+	}
+
+	if len(c.Start.ConnectedList) == 0 {
+		log.Fatal("start room is disconnected")
+	}
+
+	c.End = c.GetRoom(fd.End)
+	if c.End == nil {
+		log.Fatal("missing end room")
+	}
+
+	if len(c.End.ConnectedList) == 0 {
+		log.Fatal("end room is disconnected")
+	}
+	return nil
+}
