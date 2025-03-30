@@ -4,12 +4,12 @@ import "fmt"
 
 // GenerateAntMoves assigns paths to ants based on the best-rated paths and returns a slice of moves for each ant.
 func GenerateAntMoves(numAnts int, paths [][]string) [][]string {
-	pathInfo := createPD(paths)
+	pathInfo := createPathData(paths)
 
 	movesPerAnt := make([][]string, numAnts)
 
 	for antIndex := 0; antIndex < numAnts; antIndex++ {
-		bestPathIndex := bestRated(pathInfo)
+		bestPathIndex := getBestRatedPathIndex(pathInfo)
 
 		selectedPath := pathInfo[bestPathIndex]
 		movesForAnt := make([]string, selectedPath.rating-len(selectedPath.path))
