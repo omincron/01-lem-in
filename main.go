@@ -1,6 +1,7 @@
 package main
 
 import (
+	"lem-in/colony"
 	"log"
 	"os"
 )
@@ -11,6 +12,14 @@ func main() {
 		log.Fatal("invalid arguments")
 	}
 
+	fileData := &colony.FileData{}
+	colonyData := &colony.Colony{}
+
+	fileData.FileName = args[1]
+	err := fileData.CreateColony(colonyData)
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	
 }
