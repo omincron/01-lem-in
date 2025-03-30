@@ -13,10 +13,16 @@ func main() {
 	}
 
 	fileData := &colony.FileData{}
-	colonyData := &colony.Colony{}
+	colony := &colony.Colony{}
 
 	fileData.FileName = args[1]
-	err := fileData.CreateColony(colonyData)
+	err := fileData.CreateColony(colony)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	var colonyPaths [][]string
+	err = paths.FindAllPaths(&colonyPaths, colony)
 	if err != nil {
 		log.Fatal(err)
 	}
