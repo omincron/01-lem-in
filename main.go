@@ -2,6 +2,7 @@ package main
 
 import (
 	"lem-in/colony"
+	"lem-in/moves"
 	"lem-in/paths"
 	"log"
 	"os"
@@ -30,5 +31,7 @@ func main() {
 
 	allPathGroups := paths.GroupPaths(colonyPaths)
 	bestGroup := paths.FindOptimalGroup(allPathGroups)
+
+	movesPerAnt := moves.GenerateAntMoves(fileData.Ants, bestGroup)
 	
 }
