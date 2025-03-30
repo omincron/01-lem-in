@@ -8,6 +8,8 @@ import (
 	"strings"
 )
 
+// CreateColony parses an input file and initializes the Colony structure.
+// It extracts the number of ants, defines start and end rooms, and processes room and tunnel data.
 func (fd *FileData) CreateColony(c *Colony) error {
 
 	fileName := "examples/" + fd.FileName
