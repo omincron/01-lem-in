@@ -2,6 +2,7 @@ package main
 
 import (
 	"lem-in/colony"
+	"lem-in/paths"
 	"log"
 	"os"
 )
