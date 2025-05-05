@@ -8,6 +8,7 @@ import (
 	"log"
 	"os"
 	"strings"
+	"time"
 )
 
 // main orchestrates the colony simulation by reading input, finding paths, grouping them, generating ant moves, sorting, and printing the result.
@@ -16,6 +17,8 @@ func main() {
 	if len(args) != 2 {
 		log.Fatal("invalid arguments")
 	}
+
+	start := time.Now()
 
 	fileData := &colony.FileData{}
 	colony := &colony.Colony{}
@@ -40,6 +43,9 @@ func main() {
 
 	PrintAntMovesResult(fileData.InputStr, sortedAntMoves)
 	CreateOutput(fileData.FileName, sortedAntMoves)
+
+	elapsed := time.Since(start)
+	fmt.Printf("Simulation completed in %s\n", elapsed)
 }
 
 // PrintAntMovesResult prints the formatted result of ant moves along with the total number of turns.
