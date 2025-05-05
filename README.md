@@ -31,10 +31,14 @@ go run . example00.txt
 This generates an `output.txt` file with the ant movements.
 
 ### **Step 2: Run the Python Visualizer**
+Activate your virtual environment and run the visualizer with the generated output file:
 ```sh
-python antVisualiser.py
+source venv/bin/activate
+python antVisualiser.py output.txt
+deactivate
 ```
 This opens a Pygame window displaying the ant movements by pressing the right arrow key.
+Deactivate to close the venv
 
 ## File Structure
 ```
