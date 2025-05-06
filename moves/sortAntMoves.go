@@ -1,6 +1,7 @@
 package moves
 
-// SortAntMoves sorts the moves for each ant into separate paths based on steps and returns the sorted result.
+// SortAntMoves organizes the moves for each ant into steps, grouping moves by their order.
+// Returns a slice where each element contains the moves for a specific step.
 func SortAntMoves(antMoves [][]string) [][]string {
 	lastAntIndex := len(antMoves) - 1
 	sortedMoves := make([][]string, len(antMoves[lastAntIndex]))
@@ -14,4 +15,3 @@ func SortAntMoves(antMoves [][]string) [][]string {
 	}
 	return sortedMoves
 }
-

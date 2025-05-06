@@ -4,7 +4,8 @@ import (
 	"lem-in/moves"
 )
 
-// FindTrulyOptimalGroup returns the group of paths that results in the fewest number of total turns.
+// FindTrulyOptimalGroup determines the group of paths that minimizes the total number of turns.
+// Returns the optimal group of paths.
 func FindTrulyOptimalGroup(pathGroups map[int][][]string, ants int) [][]string {
 	var (
 		bestGroup [][]string
@@ -14,7 +15,7 @@ func FindTrulyOptimalGroup(pathGroups map[int][][]string, ants int) [][]string {
 	for _, group := range pathGroups {
 		antMoves := moves.GenerateAntMoves(ants, group)
 
-		// Find the max length of any ant's move list (this is the number of turns)
+		// Calculate the number of turns as the max length of any ant's move list.
 		currentTurns := 0
 		for _, moves := range antMoves {
 			if len(moves) > currentTurns {
@@ -22,6 +23,7 @@ func FindTrulyOptimalGroup(pathGroups map[int][][]string, ants int) [][]string {
 			}
 		}
 
+		// Update the best group if the current group requires fewer turns.
 		if minTurns == -1 || currentTurns < minTurns {
 			minTurns = currentTurns
 			bestGroup = group
