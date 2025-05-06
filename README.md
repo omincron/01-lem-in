@@ -14,6 +14,8 @@ This project is an ant colony pathfinding visualizer built using **Go** for the 
 ## Overview
 This program simulates ants finding the optimal path in a colony using a custom algorithm. The **Go** program processes the input file and outputs the ant movements in `output.txt`. The **Python (Pygame)** script then visualizes the movements.
 
+![Workflow Diagram](pic/diagram.png)
+
 ## Installation
 ### Prerequisites
 - **Go** (1.19+ recommended) → [Download Go](https://go.dev/doc/install)
@@ -28,6 +30,8 @@ This program simulates ants finding the optimal path in a colony using a custom 
 ```sh
 go run . example00.txt
 ```
+![Example Pic](pic/example.png)
+
 This generates an `output.txt` file with the ant movements.
 
 ### **Step 2: Run the Python Visualizer**
@@ -37,8 +41,11 @@ source venv/bin/activate
 python antVisualiser.py output.txt
 deactivate
 ```
-This opens a Pygame window displaying the ant movements by pressing the right arrow key.
-Deactivate to close the venv
+![source](pic/source.png)
+![pygame](pic/py.png)
+![deactivate](image.png)
+
+This opens a Pygame window displaying the ant movements. Use the **arrow keys** to navigate through the animation.
 
 ## File Structure
 ```
@@ -67,6 +74,7 @@ LEM-IN/
 
 ## Example Input & Output
 ### **Input (example00.txt)**
+
 ```
 4
 ##start
@@ -97,21 +105,15 @@ L4-1
   pip install pygame
   ```
 
-### **2. `invalid ants input` Error in Go Program**
-- Your input file may have **Windows-style line endings (`\r` instead of `\n`)**. Fix it using:
-  ```sh
-  dos2unix example00.txt
-  ```
-  or manually resave the file as **UTF-8 without BOM** in a text editor.
-
-### **3. `output.txt` Not Found**
+### **2. `output.txt` Not Found**
 - Ensure `example00.txt` exists and is correctly formatted before running the Go program.
 
 ## Credits
 - **Go Algorithm**: Custom pathfinding logic
 - **Pygame Visualization**: Python script for animated visualization
-- **Contributors**: Gpatoula, Cemvalot, Pkalliag
 
+![Pygame Screenshot](pic/pygame.png)
+
+# Contributors**: Gpatoula, Cemvalot, Pkalliag
 ---
-
 
