@@ -36,7 +36,7 @@ func main() {
 	}
 
 	allPathGroups := paths.GroupPaths(colonyPaths)
-	bestGroup := paths.FindOptimalGroup(allPathGroups)
+	bestGroup := paths.FindTrulyOptimalGroup(allPathGroups, fileData.Ants)
 
 	movesPerAnt := moves.GenerateAntMoves(fileData.Ants, bestGroup)
 	sortedAntMoves := moves.SortAntMoves(movesPerAnt)
